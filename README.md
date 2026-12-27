@@ -28,4 +28,3 @@ The SQL files run only when the database volume is empty. To start over, which d
 
 See `DBMS.md` for the database design and `CHANGES.md` for what changed.
 
-Update Check
