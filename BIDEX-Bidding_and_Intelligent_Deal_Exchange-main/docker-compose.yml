@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set it in .env}
+      MYSQL_DATABASE: bidex
+      MYSQL_USER: bidex_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set it in .env}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - dbdata:/var/lib/mysql                      # data survives restarts
+      - ./database:/docker-entrypoint-initdb.d:ro  # runs once, on an empty volume
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      retries: 30
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/bidex?useSSL=false&allowPublicKeyRetrieval=true
+      DB_USER: bidex_app
+      DB_PASSWORD: ${DB_PASSWORD:?set it in .env}
+      SECRET_KEY: ${SECRET_KEY:?set it in .env}
+      TZ: ${TZ:-Asia/Kolkata}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:8080:8080"
+volumes:
+  dbdata:

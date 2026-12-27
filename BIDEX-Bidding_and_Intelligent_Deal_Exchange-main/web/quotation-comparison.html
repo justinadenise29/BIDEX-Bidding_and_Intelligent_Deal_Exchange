@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BIDEX | Compare Quotations</title>  <link rel="stylesheet" href="css/quotation-comparison.css">
+</head><body><header><a class="brand" href="index.html">BID<span>EX</span></a><nav><a href="customer-dashboard.html">Customer Dashboard</a><a href="seller-dashboard.html">Supplier Portal</a><a href="quotation-comparison.html">Compare Quotations</a></nav></header>
+<main class="wrap"><section class="hero"><h1>Compare quotations, confidently.</h1><p>Compare supplier prices, delivery timelines and warranties before choosing an offer.</p></section><section class="summary" id="summary"><h2>Requirement details</h2><div id="reqDetails" class="meta">Loading requirement…</div></section><section class="card"><h2>Supplier quotations</h2><p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p><p class="meta">Review offers for this requirement. Accepting an offer closes bidding.</p><div class="toolbar"><input id="search" placeholder="Search suppliers…"><select id="sort"><option value="recommended">Recommended order</option><option value="price">Lowest price first</option><option value="delivery">Fastest delivery first</option><option value="warranty">Longest warranty first</option></select></div><div id="quotes" class="cards"></div></section></main><footer>BIDEX · Compare before you commit</footer>
+  <script src="js/api.js" defer></script>
+  <script src="js/quotation-comparison.js" defer></script>
+</body></html>

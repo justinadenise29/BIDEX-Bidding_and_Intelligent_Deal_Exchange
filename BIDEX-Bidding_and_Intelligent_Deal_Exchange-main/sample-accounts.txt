@@ -1,0 +1,3 @@
+Sample accounts for local testing only. Password for all of them: Demo-3e02e1685396
+Customer:  buyer@example.test
+Suppliers: supplier1@example.test, supplier2@example.test, supplier3@example.test

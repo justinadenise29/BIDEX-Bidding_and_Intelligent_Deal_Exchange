@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIDEX | Customer Dashboard</title>
+
+
+  <link rel="stylesheet" href="css/customer-dashboard.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BID<span>EX</span></div>
+        <div class="tagline">Bidding and Intelligent Deal Exchange</div>
+
+        <nav>
+            <a class="nav-item active" href="customer-dashboard.html" aria-current="page">▦ &nbsp; Dashboard</a>
+            <a class="nav-item" href="customer-new-requirement.html">＋ &nbsp; New Requirement</a>
+            <a class="nav-item" href="customer-requirements.html">▤ &nbsp; My Requirements</a>
+            <a class="nav-item" href="customer-orders.html">My Orders</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Procurement tip</strong><br>
+            Describe your product specifications clearly so suppliers can submit suitable quotations.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Customer Dashboard</h1>
+                <p class="subtitle">
+                    Create purchase requirements and organize your procurement requests.
+                </p>
+            </div>
+
+            <div class="profile">
+                <strong>Customer</strong>
+                Customer Account
+                <br>
+                <button type="button" class="button button-light" data-logout>Sign out</button>
+            </div>
+        </header>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Requirements</div>
+                <div class="stat-number" id="stat-total">0</div>
+                <div class="stat-caption">Purchase requests you have posted</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Open Requirements</div>
+                <div class="stat-number" id="stat-open">0</div>
+                <div class="stat-caption">Requests accepting supplier quotations</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Categories Used</div>
+                <div class="stat-number" id="stat-categories">0</div>
+                <div class="stat-caption">Different product categories</div>
+            </div>
+        </section>
+
+        <section class="charts" aria-label="Procurement charts">
+            <div class="card"><h2>Requirements by category</h2><div id="chart-category"></div></div>
+            <div class="card"><h2>Requirements by status</h2><div id="chart-status"></div></div>
+            <div class="card"><h2>Requirements posted, last 6 months</h2><div id="chart-monthly"></div></div>
+            <div class="card"><h2>Order value by category</h2><div id="chart-spend"></div></div>
+        </section>
+
+        <footer style="text-align:center;color:#6b6480;font-size:12px;padding:20px 0;">
+            BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
+            
+        </footer>
+
+    </main>
+</div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/customer-charts.js" defer></script>
+  <script src="js/customer-dashboard.js" defer></script>
+</body>
+</html>

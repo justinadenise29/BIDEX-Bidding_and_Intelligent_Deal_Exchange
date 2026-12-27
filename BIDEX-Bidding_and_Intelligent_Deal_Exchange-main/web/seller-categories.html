@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIDEX | My Categories</title>
+
+
+  <link rel="stylesheet" href="css/seller-dashboard.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BID<span>EX</span></div>
+        <div class="tagline">Bidding and Intelligent Deal Exchange</div>
+
+        <nav>
+            <a class="nav-item" href="seller-dashboard.html">▦ &nbsp; Dashboard</a>
+            <a class="nav-item active" href="seller-categories.html" aria-current="page">▤ &nbsp; My Categories</a>
+            <a class="nav-item" href="seller-requirements.html">⌕ &nbsp; Browse Requirements</a>
+            <a class="nav-item" href="seller-quote.html">＋ &nbsp; Submit a Quote</a>
+            <a class="nav-item" href="seller-quotations.html">☰ &nbsp; My Quotations</a>
+            <a class="nav-item" href="seller-orders.html">My Orders</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Supplier tip</strong><br>
+            Select the categories you supply to find relevant customer requirements faster.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Supplier Dashboard</h1>
+                <p class="subtitle">Find requirements, submit competitive quotes and grow your business.</p>
+            </div>
+
+            <div class="profile">
+                <strong>Supplier</strong>
+                Supplier Account
+                <br>
+                <button type="button" class="button button-light" data-logout>Sign out</button>
+            </div>
+        </header>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+
+        <section class="section" id="categories-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Supply Categories</h2>
+                    <p>Select the types of products your business supplies.</p>
+                </div>
+                <button class="button button-primary" id="save-categories">Save Categories</button>
+            </div>
+
+            <div class="card">
+                <div class="categories" id="category-options"></div>
+                <p class="help-text" style="margin-top:14px;">
+                    On Browse Requirements, choose My Categories Only to filter the list.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
+            
+        </footer>
+
+    </main>
+</div>
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/seller-dashboard.js" defer></script>
+</body>
+</html>
