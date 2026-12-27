@@ -178,5 +178,6 @@ categoryFilter?.addEventListener("change", renderRequirements);
 requireAccount("CUSTOMER").then(async user => {
     if (!user) return;
     if (list || document.getElementById("stat-total")) await loadRequirements();
+    if (document.getElementById("chart-category")) await renderCharts(requirements);
     if (document.getElementById("orders-list")) await renderOrders("CUSTOMER");
 }).catch(reportError);

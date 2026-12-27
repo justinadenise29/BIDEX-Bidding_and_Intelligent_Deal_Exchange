@@ -3,3 +3,5 @@ config.properties
 out/
 lib/
 .DS_Store
+.mysql-local/
+.env
