@@ -27,3 +27,5 @@ The SQL files run only when the database volume is empty. To start over, which d
 | `test/`, `.github/` | Smoke test and CI |
 
 See `DBMS.md` for the database design and `CHANGES.md` for what changed.
+
+Update Check
