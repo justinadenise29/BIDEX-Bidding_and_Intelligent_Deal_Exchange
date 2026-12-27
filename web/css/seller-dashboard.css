@@ -535,3 +535,9 @@ footer {
         width: 100%;
     }
 }
+
+/* Sidebar entries are links to separate pages. */
+a.nav-item {
+    box-sizing: border-box;
+    text-decoration: none;
+}

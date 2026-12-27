@@ -1,4 +1,4 @@
-// JavaScript extracted from customer-dashboard.html.
+// Shared by the customer pages. Each page holds only some of these elements.
 
 let requirements = [];
 
@@ -14,6 +14,7 @@ function localMidnightUTC() {
     return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 }
 function setDeadlineRange() {
+    if (!form) return;
     const day = localMidnightUTC();
     const deadline = document.getElementById("deadline");
     deadline.min = new Date(day + dayMs).toISOString().slice(0, 10);
@@ -34,6 +35,7 @@ function formatDate(value) {
 }
 
 function updateStats() {
+    if (!document.getElementById("stat-total")) return;
     document.getElementById("stat-total").textContent =
         requirements.length;
 
@@ -45,6 +47,8 @@ function updateStats() {
 }
 
 function renderRequirements() {
+    updateStats();
+    if (!list) return;
     list.replaceChildren();
 
     const search = searchInput.value.trim().toLowerCase();
@@ -149,8 +153,6 @@ function renderRequirements() {
         card.append(top, details, specs, actions);
         list.appendChild(card);
     });
-
-    updateStats();
 }
 
 async function loadRequirements() {
@@ -159,7 +161,7 @@ async function loadRequirements() {
     renderRequirements();
 }
 
-wireAction(form, async () => {
+if (form) wireAction(form, async () => {
     const value = id => document.getElementById(id).value.trim();
     const deadlineDays = (Date.parse(value("deadline")) - localMidnightUTC()) / dayMs;
     await api("/requirements", {method: "POST", json: {
@@ -167,29 +169,14 @@ wireAction(form, async () => {
         quantity: Number(value("quantity")), budget: value("budget") || null,
         location: value("location"), deadline_days: deadlineDays, description: value("specifications")
     }});
-    form.reset();
-    setDeadlineRange();
-    await loadRequirements();
-    document.getElementById("requirements-section").scrollIntoView();
+    location.assign("customer-requirements.html");
 });
 
-searchInput.addEventListener("input", renderRequirements);
-categoryFilter.addEventListener("change", renderRequirements);
-
-document.querySelectorAll(".nav-item").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(item => {
-            item.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        document.getElementById(button.dataset.target).scrollIntoView({
-            behavior: "smooth"
-        });
-    });
-});
+searchInput?.addEventListener("input", renderRequirements);
+categoryFilter?.addEventListener("change", renderRequirements);
 
 requireAccount("CUSTOMER").then(async user => {
-    if (user) await Promise.all([loadRequirements(), renderOrders("CUSTOMER")]);
+    if (!user) return;
+    if (list || document.getElementById("stat-total")) await loadRequirements();
+    if (document.getElementById("orders-list")) await renderOrders("CUSTOMER");
 }).catch(reportError);

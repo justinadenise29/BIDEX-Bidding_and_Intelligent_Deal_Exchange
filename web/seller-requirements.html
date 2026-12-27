@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIDEX | Browse Requirements</title>
+
+
+  <link rel="stylesheet" href="css/seller-dashboard.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BID<span>EX</span></div>
+        <div class="tagline">Bidding and Intelligent Deal Exchange</div>
+
+        <nav>
+            <a class="nav-item" href="seller-dashboard.html">▦ &nbsp; Dashboard</a>
+            <a class="nav-item" href="seller-categories.html">▤ &nbsp; My Categories</a>
+            <a class="nav-item active" href="seller-requirements.html" aria-current="page">⌕ &nbsp; Browse Requirements</a>
+            <a class="nav-item" href="seller-quote.html">＋ &nbsp; Submit a Quote</a>
+            <a class="nav-item" href="seller-quotations.html">☰ &nbsp; My Quotations</a>
+            <a class="nav-item" href="seller-orders.html">My Orders</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Supplier tip</strong><br>
+            Select the categories you supply to find relevant customer requirements faster.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Supplier Dashboard</h1>
+                <p class="subtitle">Find requirements, submit competitive quotes and grow your business.</p>
+            </div>
+
+            <div class="profile">
+                <strong>Supplier</strong>
+                Supplier Account
+                <br>
+                <button type="button" class="button button-light" data-logout>Sign out</button>
+            </div>
+        </header>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+
+        <section class="section" id="requirements-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Requirements</h2>
+                    <p>Browse product requests and submit a quotation.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search">
+                    <input id="search-input" type="search" placeholder="Search products, locations or specifications...">
+                </div>
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Office Supplies">Office Supplies</option>
+                    <option value="Industrial Equipment">Industrial Equipment</option>
+                    <option value="Tools & Hardware">Tools & Hardware</option>
+                    <option value="Raw Materials">Raw Materials</option>
+                    <option>Other</option>
+                </select>
+
+                <button class="button button-light" id="matching-only">My Categories Only</button>
+            </div>
+
+            <div class="requirements" id="requirements-list"></div>
+        </section>
+
+        <footer>
+            BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
+            
+        </footer>
+
+    </main>
+</div>
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/seller-dashboard.js" defer></script>
+</body>
+</html>

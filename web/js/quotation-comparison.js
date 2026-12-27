@@ -75,6 +75,6 @@ document.getElementById("search").addEventListener("input", render);
 document.getElementById("sort").addEventListener("change", render);
 requireAccount("CUSTOMER").then(user => {
     if (!user) return;
-    if (!/^[1-9]\d*$/.test(requirementId || "")) return location.replace("customer-dashboard.html");
+    if (!/^[1-9]\d*$/.test(requirementId || "")) return location.replace("customer-requirements.html");
     return load();
 }).catch(reportError);

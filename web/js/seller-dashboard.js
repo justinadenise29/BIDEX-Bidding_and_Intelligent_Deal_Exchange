@@ -1,4 +1,4 @@
-// JavaScript extracted from seller-dashboard.html.
+// Shared by the supplier pages. Each page holds only some of these elements.
 
 const categories = [
     "Electronics",
@@ -29,6 +29,7 @@ function formatDate(date) {
 
 function renderCategories() {
     const container = document.getElementById("category-options");
+    if (!container) return;
     container.replaceChildren();
 
     categories.forEach(category => {
@@ -59,7 +60,10 @@ function renderCategories() {
 }
 
 function renderRequirements() {
+    updateRequirementOptions();
+    updateStats();
     const container = document.getElementById("requirements-list");
+    if (!container) return;
     container.replaceChildren();
 
     const search = document.getElementById("search-input").value
@@ -148,23 +152,18 @@ function renderRequirements() {
         button.textContent = "Submit a Quote";
 
         button.addEventListener("click", () => {
-            document.getElementById("quote-requirement").value = String(item.id);
-            document.getElementById("quote-section").scrollIntoView({
-                behavior: "smooth"
-            });
+            location.assign("seller-quote.html?requirement=" + item.id);
         });
 
         card.append(top, details, specs, button);
         container.appendChild(card);
     });
-
-    updateRequirementOptions();
-    updateStats();
 }
 
 function updateRequirementOptions() {
     const select = document.getElementById("quote-requirement");
-    const previousValue = select.value;
+    if (!select) return;
+    const previousValue = select.value || new URLSearchParams(location.search).get("requirement");
 
     select.replaceChildren();
 
@@ -186,6 +185,7 @@ function updateRequirementOptions() {
 }
 
 function updateStats() {
+    if (!document.getElementById("stat-requirements")) return;
     const visibleRequirements = requirements.length;
 
     document.getElementById("stat-requirements").textContent =
@@ -199,6 +199,7 @@ function updateStats() {
 
 function renderQuotations() {
     const container = document.getElementById("quotation-list");
+    if (!container) return updateStats();
     container.replaceChildren();
 
     if (quotations.length === 0) {
@@ -212,7 +213,7 @@ function renderQuotations() {
             strong,
             document.createElement("br"),
             document.createTextNode(
-                "Select a customer requirement and submit your first quotation above."
+                "Open Submit a Quote to send your first quotation."
             )
         );
 
@@ -255,7 +256,7 @@ function renderQuotations() {
     updateStats();
 }
 
-document.getElementById("save-categories").addEventListener("click", async () => {
+document.getElementById("save-categories")?.addEventListener("click", async () => {
     try {
         const user = await api("/auth/me/categories", {method: "PUT", json: {categories: selectedCategories}});
         selectedCategories = user.supply_categories;
@@ -265,12 +266,12 @@ document.getElementById("save-categories").addEventListener("click", async () =>
 });
 
 document.getElementById("search-input")
-    .addEventListener("input", renderRequirements);
+    ?.addEventListener("input", renderRequirements);
 
 document.getElementById("category-filter")
-    .addEventListener("change", renderRequirements);
+    ?.addEventListener("change", renderRequirements);
 
-document.getElementById("matching-only").addEventListener("click", event => {
+document.getElementById("matching-only")?.addEventListener("click", event => {
     matchingOnly = !matchingOnly;
     event.currentTarget.textContent = matchingOnly
         ? "Show All Requirements"
@@ -280,7 +281,7 @@ document.getElementById("matching-only").addEventListener("click", event => {
     renderRequirements();
 });
 
-document.getElementById("quote-image").addEventListener("change", event => {
+document.getElementById("quote-image")?.addEventListener("change", event => {
     const file = event.target.files[0];
     const preview = document.getElementById("image-preview");
 
@@ -331,7 +332,7 @@ async function loadSupplierData() {
 }
 
 const quoteForm = document.getElementById("quote-form");
-wireAction(quoteForm, async () => {
+if (quoteForm) wireAction(quoteForm, async () => {
     const value = id => document.getElementById(id).value.trim();
     await api("/requirements/" + value("quote-requirement") + "/quotations", {method: "POST", json: {
         unit_price: value("quote-price"), brand: value("quote-brand"),
@@ -339,31 +340,13 @@ wireAction(quoteForm, async () => {
         delivery_days: Number(value("quote-delivery")), warranty_years: Number(value("quote-warranty")),
         notes: value("quote-notes")
     }});
-    quoteForm.reset();
-    const preview = document.getElementById("image-preview");
-    preview.removeAttribute("src");
-    preview.style.display = "none";
-    await loadSupplierData();
-    document.getElementById("quotations-section").scrollIntoView();
-});
-
-document.querySelectorAll(".nav-item").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(item =>
-            item.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        document.getElementById(button.dataset.target).scrollIntoView({
-            behavior: "smooth"
-        });
-    });
+    location.assign("seller-quotations.html");
 });
 
 requireAccount("DISTRIBUTOR").then(async user => {
     if (!user) return;
     selectedCategories = user.supply_categories;
     renderCategories();
-    await Promise.all([loadSupplierData(), renderOrders("DISTRIBUTOR")]);
+    if (document.getElementById("orders-list")) await renderOrders("DISTRIBUTOR");
+    else await loadSupplierData();
 }).catch(reportError);

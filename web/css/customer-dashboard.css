@@ -451,3 +451,9 @@ body {
         flex-direction: column;
     }
 }
+
+/* Sidebar entries are links to separate pages. */
+a.nav-item {
+    box-sizing: border-box;
+    text-decoration: none;
+}
