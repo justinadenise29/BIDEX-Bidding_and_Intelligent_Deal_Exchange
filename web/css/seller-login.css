@@ -7,12 +7,12 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #243238;
+            background: #f7f5fc;
+            color: #2b2140;
         }
 
         header {
-            background: #123f46;
+            background: #3b1a6e;
             color: white;
             padding: 20px 8%;
             font-size: 26px;
@@ -31,12 +31,12 @@
 
         h2 {
             text-align: center;
-            color: #123f46;
+            color: #3b1a6e;
         }
 
         p {
             text-align: center;
-            color: #667085;
+            color: #6b6480;
         }
 
         label {
@@ -49,7 +49,7 @@
         input {
             width: 100%;
             padding: 12px;
-            border: 1px solid #ccd5dc;
+            border: 1px solid #d3c9ea;
             border-radius: 6px;
             font-size: 15px;
         }
@@ -60,20 +60,20 @@
             padding: 13px;
             border: none;
             border-radius: 6px;
-            background: #ff7849;
+            background: #9333ea;
             color: white;
             font-size: 16px;
             cursor: pointer;
         }
 
         button:hover {
-            background: #e96336;
+            background: #7e22ce;
         }
 
         .back {
             display: block;
             text-align: center;
             margin-top: 20px;
-            color: #123f46;
+            color: #3b1a6e;
             text-decoration: none;
         }

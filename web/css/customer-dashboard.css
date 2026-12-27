@@ -1,14 +1,14 @@
 /* Styles extracted from customer-dashboard.html; kept page-specific to preserve the original layout. */
 
 :root {
-    --navy: #123b43;
-    --teal: #147d78;
-    --orange: #f49b45;
-    --bg: #f4f7f8;
+    --navy: #32145f;
+    --teal: #7c3aed;
+    --orange: #a78bfa;
+    --bg: #f7f5fc;
     --white: #ffffff;
-    --text: #24383e;
-    --muted: #718087;
-    --border: #e2e9eb;
+    --text: #2b2140;
+    --muted: #6b6480;
+    --border: #e8e3f3;
 }
 
 * {
@@ -48,13 +48,13 @@ body {
 }
 
 .tagline {
-    color: #b9ced0;
+    color: #cbbfe6;
     font-size: 12px;
     margin: 0 0 35px 10px;
 }
 
 .sidebar h4 {
-    color: #a9c1c3;
+    color: #b8a9da;
     font-size: 11px;
     letter-spacing: 1px;
     margin: 25px 10px 12px;
@@ -65,7 +65,7 @@ body {
     width: 100%;
     border: none;
     background: transparent;
-    color: #e0ebec;
+    color: #ebe5f8;
     padding: 13px 12px;
     margin: 5px 0;
     border-radius: 8px;
@@ -76,18 +76,18 @@ body {
 
 .nav-item:hover,
 .nav-item.active {
-    background: #24545b;
+    background: #4c2889;
     color: white;
 }
 
 .sidebar-note {
     margin-top: 45px;
     padding: 14px;
-    background: #1d4b52;
+    background: #43217a;
     border-radius: 10px;
     font-size: 12px;
     line-height: 1.6;
-    color: #d8e8e9;
+    color: #e4dcf5;
 }
 
 /* Main content */
@@ -255,11 +255,11 @@ body {
 }
 
 .button-primary:hover {
-    background: #106963;
+    background: #6d28d9;
 }
 
 .button-light {
-    background: #eaf1f2;
+    background: #f1ecfd;
     color: var(--navy);
 }
 
@@ -317,7 +317,7 @@ body {
 
 .category-tag {
     display: inline-block;
-    background: #eaf5f4;
+    background: #f1ecfd;
     color: var(--teal);
     font-size: 11px;
     font-weight: bold;
@@ -356,7 +356,7 @@ body {
 .specs {
     font-size: 13px;
     line-height: 1.6;
-    color: #596b70;
+    color: #6b6480;
     margin: 14px 0;
 }
 
@@ -374,7 +374,7 @@ body {
     grid-column: 1 / -1;
     text-align: center;
     background: white;
-    border: 1px dashed #cbd7da;
+    border: 1px dashed #d3c9ea;
     padding: 30px;
     border-radius: 12px;
     color: var(--muted);
