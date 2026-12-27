@@ -1,0 +1,5 @@
+config.properties
+.env
+out/
+lib/
+.DS_Store

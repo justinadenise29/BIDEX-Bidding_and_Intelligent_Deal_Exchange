@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DB_ROOT_PASSWORD: ci-root-password
+      DB_PASSWORD: ci-app-password
+      SECRET_KEY: ci-only-secret-key-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - run: curl --retry 60 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8080/health
+      - run: bash test/smoke.sh
+      - if: failure()
+        run: docker compose logs

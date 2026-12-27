@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | BIDEX</title>
+
+    
+  <link rel="stylesheet" href="css/customer-login.css">
+</head>
+
+<body>
+
+    <header>BIDEX</header>
+
+    <div class="container">
+        <h2>Customer Login</h2>
+        <p>Log in to manage your procurement requirements.</p>
+
+        <form id="customerLoginForm">
+            <div hidden><label for="name">Your name or company</label><input id="name" maxlength="120" autocomplete="name"></div>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email" autocomplete="username"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password" autocomplete="current-password" maxlength="128"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+        </form>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+        <button type="button" id="toggle-mode">Create a new account</button>
+
+        <a class="back" href="index.html">← Back to Home</a>
+    </div>
+
+    
+
+  <script src="js/api.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIDEX | Customer Dashboard</title>
+
+
+  <link rel="stylesheet" href="css/customer-dashboard.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BID<span>EX</span></div>
+        <div class="tagline">Bidding and Intelligent Deal Exchange</div>
+
+        <nav>
+            <button class="nav-item active" data-target="overview">▦ &nbsp; Dashboard</button>
+            <button class="nav-item" data-target="create-section">＋ &nbsp; New Requirement</button>
+            <button class="nav-item" data-target="requirements-section">▤ &nbsp; My Requirements</button>
+            <button class="nav-item" data-target="orders-section">My Orders</button>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Procurement tip</strong><br>
+            Describe your product specifications clearly so suppliers can submit suitable quotations.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar" id="overview">
+            <div>
+                <h1>Customer Dashboard</h1>
+                <p class="subtitle">
+                    Create purchase requirements and organize your procurement requests.
+                </p>
+            </div>
+
+            <div class="profile">
+                <strong>Customer</strong>
+                Customer Account
+                <br>
+                <button type="button" class="button button-light" data-logout>Sign out</button>
+            </div>
+        </header>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Requirements</div>
+                <div class="stat-number" id="stat-total">0</div>
+                <div class="stat-caption">Purchase requests you have posted</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Open Requirements</div>
+                <div class="stat-number" id="stat-open">0</div>
+                <div class="stat-caption">Requests accepting supplier quotations</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Categories Used</div>
+                <div class="stat-number" id="stat-categories">0</div>
+                <div class="stat-caption">Different product categories</div>
+            </div>
+        </section>
+
+        <!-- Create Requirement -->
+        <section class="section" id="create-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Create a Purchase Requirement</h2>
+                    <p>Tell suppliers exactly what your business needs.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <form id="requirement-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input
+                                id="product-name"
+                                type="text"
+                                placeholder="e.g. Office Chairs"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Product Category *</label>
+                            <select id="category" required>
+                                <option value="">Select a category</option>
+                                <option>Electronics</option>
+                                <option>Furniture</option>
+                                <option>Office Supplies</option>
+                                <option>Industrial Equipment</option>
+                                <option>Tools & Hardware</option>
+                                <option>Raw Materials</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantity Required *</label>
+                            <input
+                                id="quantity"
+                                type="number"
+                                min="1"
+                                step="1"
+                                placeholder="e.g. 50"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Estimated Total Budget (₹)</label>
+                            <input
+                                id="budget"
+                                type="number"
+                                min="1"
+                                step="0.01"
+                                placeholder="e.g. 75000"
+                            >
+                            <span class="help-text">
+                                Optional. Enter your estimated total budget, not the unit price.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deadline">Quotation deadline *</label>
+                            <input id="deadline" type="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Delivery Location *</label>
+                            <input
+                                id="location"
+                                type="text"
+                                placeholder="e.g. Bengaluru"
+                                maxlength="120"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="specifications">Product Specifications *</label>
+                            <textarea
+                                id="specifications"
+                                maxlength="1500"
+                                placeholder="Mention size, brand preference, material, quality, technical specifications or other requirements."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <button class="button button-primary" type="submit">
+                                Create Requirement
+                            </button>
+
+                            <p class="help-text">
+                                Suppliers can quote on this request until the deadline.
+                            </p>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- My Requirements -->
+        <section class="section" id="requirements-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Requirements</h2>
+                    <p>View and manage the purchase requests you create.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search">
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search by product or location..."
+                    >
+                </div>
+
+                <select id="filter-category" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option>Electronics</option>
+                    <option>Furniture</option>
+                    <option>Office Supplies</option>
+                    <option>Industrial Equipment</option>
+                    <option>Tools & Hardware</option>
+                    <option>Raw Materials</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="requirements" id="requirements-list">
+                <div class="empty-state">
+                    <strong>No requirements created yet.</strong><br>
+                    Use the form above to create your first purchase requirement.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="orders-section">
+            <h2>My Orders</h2>
+            <div id="orders-list"></div>
+        </section>
+
+        <footer style="text-align:center;color:#718087;font-size:12px;padding:20px 0;">
+            BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
+            
+        </footer>
+
+    </main>
+</div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/customer-dashboard.js" defer></script>
+</body>
+</html>

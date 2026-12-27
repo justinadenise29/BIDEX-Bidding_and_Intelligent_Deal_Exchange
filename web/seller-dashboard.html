@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIDEX | Supplier Dashboard</title>
+
+
+  <link rel="stylesheet" href="css/seller-dashboard.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BID<span>EX</span></div>
+        <div class="tagline">Bidding and Intelligent Deal Exchange</div>
+
+        <nav>
+            <button class="nav-item active" data-target="overview">▦ &nbsp; Dashboard</button>
+            <button class="nav-item" data-target="categories-section">▤ &nbsp; My Categories</button>
+            <button class="nav-item" data-target="requirements-section">⌕ &nbsp; Browse Requirements</button>
+            <button class="nav-item" data-target="quote-section">＋ &nbsp; Submit a Quote</button>
+            <button class="nav-item" data-target="quotations-section">☰ &nbsp; My Quotations</button>
+            <button class="nav-item" data-target="orders-section">My Orders</button>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Supplier tip</strong><br>
+            Select the categories you supply to find relevant customer requirements faster.
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar" id="overview">
+            <div>
+                <h1>Supplier Dashboard</h1>
+                <p class="subtitle">Find requirements, submit competitive quotes and grow your business.</p>
+            </div>
+
+            <div class="profile">
+                <strong>Supplier</strong>
+                Supplier Account
+                <br>
+                <button type="button" class="button button-light" data-logout>Sign out</button>
+            </div>
+        </header>
+        <p id="feedback" role="alert" style="color:#9b3529;white-space:pre-line"></p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Available Requirements</div>
+                <div class="stat-number" id="stat-requirements">0</div>
+                <div class="stat-caption">Open customer requests</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Quotes Submitted</div>
+                <div class="stat-number" id="stat-quotes">0</div>
+                <div class="stat-caption">Your submitted quotations</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Selected Categories</div>
+                <div class="stat-number" id="stat-categories">0</div>
+                <div class="stat-caption">Product categories you supply</div>
+            </div>
+        </section>
+
+        <section class="section" id="categories-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Supply Categories</h2>
+                    <p>Select the types of products your business supplies.</p>
+                </div>
+                <button class="button button-primary" id="save-categories">Save Categories</button>
+            </div>
+
+            <div class="card">
+                <div class="categories" id="category-options"></div>
+                <p class="help-text" style="margin-top:14px;">
+                    Choose My Categories Only below to filter the list.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="requirements-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Requirements</h2>
+                    <p>Browse product requests and submit a quotation.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search">
+                    <input id="search-input" type="search" placeholder="Search products, locations or specifications...">
+                </div>
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Office Supplies">Office Supplies</option>
+                    <option value="Industrial Equipment">Industrial Equipment</option>
+                    <option value="Tools & Hardware">Tools & Hardware</option>
+                    <option value="Raw Materials">Raw Materials</option>
+                    <option>Other</option>
+                </select>
+
+                <button class="button button-light" id="matching-only">My Categories Only</button>
+            </div>
+
+            <div class="requirements" id="requirements-list"></div>
+        </section>
+
+        <section class="section" id="quote-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Submit a Quotation</h2>
+                    <p>Enter your offer for a customer's requirement.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <form id="quote-form">
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label for="quote-requirement">Customer Requirement *</label>
+                            <select id="quote-requirement" required>
+                                <option value="">Choose a requirement</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quote-price">Price per unit (₹) *</label>
+                            <input id="quote-price" type="number" min="0.01" max="9999999999.99" step="0.01" placeholder="e.g. 900" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quote-brand">Brand *</label>
+                            <input id="quote-brand" maxlength="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quote-model">Model</label>
+                            <input id="quote-model" maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="quote-match">Specification match *</label>
+                            <select id="quote-match">
+                                <option value="Full">Full</option>
+                                <option value="Partial">Partial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quote-delivery">Delivery time in days *</label>
+                            <input id="quote-delivery" type="number" min="1" max="730" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quote-warranty">Warranty in years *</label>
+                            <input id="quote-warranty" type="number" min="0" max="50" value="0" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="quote-image">Preview a product image (optional)</label>
+                            <input id="quote-image" type="file" accept="image/*">
+                            <p class="help-text">Only you can see this preview. The submitted quotation includes your pricing and product details.</p>
+                            <img id="image-preview" class="image-preview" alt="Selected product preview">
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="quote-notes">Product Details / Additional Notes</label>
+                            <textarea id="quote-notes" placeholder="Mention brand, specifications, quality, taxes or other important details."></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <button type="submit" class="button button-primary">Submit Quotation</button>
+                            <p class="help-text">The total equals your unit price multiplied by the requested quantity.</p>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="section" id="quotations-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Quotations</h2>
+                    <p>Review the quotations you have submitted.</p>
+                </div>
+            </div>
+
+            <div class="quotation-list" id="quotation-list">
+                <div class="empty-state">
+                    <strong>No quotations submitted yet.</strong><br>
+                    Select a customer requirement and submit your first quotation above.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="orders-section">
+            <h2>My Orders</h2>
+            <div id="orders-list"></div>
+        </section>
+
+        <footer>
+            BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
+            
+        </footer>
+
+    </main>
+</div>
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/seller-dashboard.js" defer></script>
+</body>
+</html>
