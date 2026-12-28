@@ -7,6 +7,7 @@
 
 
   <link rel="stylesheet" href="css/seller-dashboard.css">
+  <link rel="stylesheet" href="css/charts.css">
 </head>
 
 <body>
@@ -68,6 +69,13 @@
             </div>
         </section>
 
+        <section class="charts" aria-label="Sales charts">
+            <div class="card"><h2>Your quotations by status</h2><div id="chart-status"></div></div>
+            <div class="card"><h2>Available requirements by category</h2><div id="chart-category"></div></div>
+            <div class="card"><h2>Quotations sent, last 6 months</h2><div id="chart-monthly"></div></div>
+            <div class="card"><h2>Order value by category</h2><div id="chart-sales"></div></div>
+        </section>
+
         <footer>
             BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
             
@@ -79,6 +87,8 @@
 
   <script src="js/api.js" defer></script>
   <script src="js/orders.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/seller-charts.js" defer></script>
   <script src="js/seller-dashboard.js" defer></script>
 </body>
 </html>

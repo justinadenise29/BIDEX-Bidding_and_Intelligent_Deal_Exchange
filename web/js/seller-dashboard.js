@@ -329,6 +329,7 @@ async function loadSupplierData() {
         price: q.total_price, delivery: q.delivery_days + " days", warranty: q.warranty_years + " years"}));
     renderRequirements();
     renderQuotations();
+    if (document.getElementById("chart-status")) await renderSupplierCharts(all, mine, requirements);
 }
 
 const quoteForm = document.getElementById("quote-form");

@@ -8,6 +8,7 @@
 
 
   <link rel="stylesheet" href="css/customer-dashboard.css">
+  <link rel="stylesheet" href="css/charts.css">
 </head>
 
 <body>
@@ -70,6 +71,13 @@
             </div>
         </section>
 
+        <section class="charts" aria-label="Procurement charts">
+            <div class="card"><h2>Requirements by category</h2><div id="chart-category"></div></div>
+            <div class="card"><h2>Requirements by status</h2><div id="chart-status"></div></div>
+            <div class="card"><h2>Requirements posted, last 6 months</h2><div id="chart-monthly"></div></div>
+            <div class="card"><h2>Order value by category</h2><div id="chart-spend"></div></div>
+        </section>
+
         <footer style="text-align:center;color:#6b6480;font-size:12px;padding:20px 0;">
             BIDEX © 2026 · Bidding and Intelligent Deal Exchange<br>
             
@@ -82,6 +90,8 @@
 
   <script src="js/api.js" defer></script>
   <script src="js/orders.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/customer-charts.js" defer></script>
   <script src="js/customer-dashboard.js" defer></script>
 </body>
 </html>
